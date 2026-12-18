@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: var(--font-hanken), "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-line-strong: var(--line-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Status pills: soft background + matching ink. */
+  --color-tint-0: #e1e9e2;
+  --color-ink-0: #345244;
+  --color-tint-1: #d3e3d8;
+  --color-ink-1: #28493a;
+  --color-tint-2: #efe3dc;
+  --color-ink-2: #6c4a3c;
+
+  /* Pastel tiles used for services, work, industries and pricing. */
+  --color-tile-mint: #dce6de;
+  --color-tile-sand: #e9e2da;
+  --color-tile-mist: #dde3e6;
+  --color-tile-moss: #e3e6d8;
+  --color-tile-sage: #e2e9e3;
+
+  --color-panel: #263d34;
+  --color-bubble: #e6ede7;
+  --color-faint: #75857b;
+  --color-faint-2: #5f6f66;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.375rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 1.75rem;
+
+  --animate-soft: soft 0.4s ease both;
+
+  @keyframes soft {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Brightforge light scheme. `.theme-light` restores it inside a dark panel. */
+:root,
+.theme-light {
+  --background: #eff2ee;
+  --foreground: #22302a;
+  --card: #fbfcfa;
+  --card-foreground: #22302a;
+  --popover: #fbfcfa;
+  --popover-foreground: #22302a;
+  --primary: #2f4a3e;
+  --primary-hover: #3e5f51;
+  --primary-foreground: #f3f7f2;
+  --secondary: #e4ebe4;
+  --secondary-foreground: #22302a;
+  --muted: #f1f5f0;
+  --muted-foreground: #52615a;
+  --accent: #e4ebe4;
+  --accent-foreground: #22302a;
+  --destructive: #b3261e;
+  --border: #dfe6df;
+  --line-strong: #bcc9bf;
+  --input: #84968b;
+  --ring: #2f4a3e;
+  --radius: 0.75rem;
+}
+
+/* The deep green panel: same tokens, flipped, so components need no dark variants. */
+.panel-dark {
+  --foreground: #eef3ee;
+  --card: #304a40;
+  --card-foreground: #eef3ee;
+  --primary: #dce8dd;
+  --primary-hover: #ffffff;
+  --primary-foreground: #22382f;
+  --secondary: #36524780;
+  --muted: #36524780;
+  --muted-foreground: #b9c9bf;
+  --border: #3e594d;
+  --line-strong: #5f786c;
+  --ring: #dce8dd;
+  background-color: var(--color-panel);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Hero speech bubbles: arrive one by one, then drift. */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+.hero-msg {
+  animation:
+    arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    drift 5s ease-in-out infinite alternate;
+  animation-delay:
+    calc(0.5s + var(--i) * 0.35s), calc(1.5s + var(--i) * 0.35s);
+}
+
+/* Lead case study card rises as it scrolls into view (progressive enhancement). */
+@supports (animation-timeline: view()) {
+  @keyframes rise {
+    from {
+      transform: translateY(56px) scale(0.97);
+    }
+  }
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+}

@@ -1,0 +1,74 @@
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { defaultWhatsappLink } from "@/lib/site"
+import { Container, Lead, WhatsAppIcon } from "./primitives"
+import { Header } from "./header"
+
+// Customer messages that float around the headline on wide screens.
+const bubbles = [
+  { text: "Our website looks old", side: "ml", pos: "left-[4%] top-[18px]" },
+  { text: "Did anyone call Mr. Iyer back?", side: "mr", pos: "right-[2%] top-[38px]" },
+  { text: "Which Excel is the latest?", side: "ml", pos: "-left-[1%] top-[372px]" },
+  { text: "Can we get an app for this?", side: "mr", pos: "right-0 top-[428px]" },
+] as const
+
+export function TopPanel() {
+  return (
+    <div className="p-[clamp(8px,1.1cqw,16px)]">
+      <div className="panel-dark rounded-[clamp(20px,2.2cqw,32px)] pb-[300px]">
+        <Header />
+        <Container>
+          <div className="relative flex flex-col items-center gap-[30px] pt-[clamp(44px,8.2cqw,118px)] pb-[clamp(52px,6cqw,88px)] text-center @max-[700px]:items-start @max-[700px]:gap-6 @max-[700px]:text-left">
+            <h1 className="max-w-[11.8em] text-[clamp(43px,6.5cqw,94px)] leading-[1.02] font-[320] tracking-[-0.048em] text-balance">
+              We build the software your business runs on.
+            </h1>
+            <Lead className="max-w-[640px] text-muted-foreground">
+              Brightforge is a software agency in Bengaluru. We build custom
+              CRMs, websites, apps and automation for businesses in India, the
+              UAE and beyond. You get a fixed price in writing and a demo every
+              week.
+            </Lead>
+            <div className="flex flex-wrap gap-3 @max-[700px]:w-full">
+              <a
+                href={defaultWhatsappLink}
+                target="_blank"
+                rel="noopener"
+                className={cn(
+                  buttonVariants(),
+                  "@max-[860px]:w-full"
+                )}
+              >
+                <WhatsAppIcon className="size-5" />
+                Chat on WhatsApp
+              </a>
+              <a
+                href="#work"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "@max-[860px]:w-full"
+                )}
+              >
+                See our work
+              </a>
+            </div>
+
+            {bubbles.map((b, i) => (
+              <span
+                key={b.text}
+                aria-hidden="true"
+                style={{ "--i": i } as React.CSSProperties}
+                className={cn(
+                  "hero-msg absolute rounded-2xl bg-[#304a40] px-[17px] py-[11px] text-base leading-[1.3] whitespace-nowrap text-[#c9d7cd] @max-[1180px]:hidden",
+                  b.side === "ml" ? "rounded-bl-[4px]" : "rounded-br-[4px]",
+                  b.pos
+                )}
+              >
+                {b.text}
+              </span>
+            ))}
+          </div>
+        </Container>
+      </div>
+    </div>
+  )
+}
