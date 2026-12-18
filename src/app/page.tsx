@@ -18,6 +18,7 @@ import { WhatsAppFloat } from "@/components/site/whatsapp-float"
 import { Why } from "@/components/site/why"
 import { Work } from "@/components/site/work"
 import { clientReviews } from "@/lib/site-data"
+import { site } from "@/lib/site"
 
 export default function Home() {
   return (
@@ -27,6 +28,20 @@ export default function Home() {
       id="top"
       className="@container overflow-x-clip text-[18px] leading-[1.55]"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            name: site.name,
+            url: site.url,
+            description: site.description,
+            founder: { "@type": "Person", name: "Sanika Dalal" },
+            address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <EnquiryProvider>
         <TopPanel />
         <Container>

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { site, whatsappLink } from "@/lib/site"
+import { whatsappLink } from "@/lib/site"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
 import {
@@ -19,7 +19,8 @@ import {
 import { WhatsAppFloat } from "@/components/site/whatsapp-float"
 
 export const metadata: Metadata = {
-  title: `LoanDesk case study | ${site.name}`,
+  title: "LoanDesk case study",
+  alternates: { canonical: "/work/loandesk" },
   description:
     "LoanDesk is a calling app and CRM for a loan team with 25 callers, built by Brightforge. Currently in pilot.",
 }
