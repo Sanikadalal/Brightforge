@@ -185,3 +185,410 @@
     animation-range: entry 0% cover 38%;
   }
 }
+
+/* Services: bento grid. Each card is its own container so wide cards go side by side. */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6cqw, 24px);
+}
+.svc-item {
+  container: svc / inline-size;
+}
+.svc-wide,
+.svc-wide-desktop {
+  grid-column: span 2;
+}
+@container (max-width: 1080px) {
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svc-wide-desktop {
+    grid-column: auto;
+  }
+}
+@container (max-width: 680px) {
+  .svc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-wide {
+    grid-column: auto;
+  }
+}
+.svc-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 24px;
+  padding: 22px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.svc-text {
+  flex: 1;
+}
+.svc-preview {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+}
+@container svc (min-width: 560px) {
+  .svc-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+    padding: 26px;
+  }
+  .svc-preview {
+    order: 1;
+    flex: 0 0 50%;
+  }
+}
+/* Shadow sits on a pseudo-element so hover only fades a layer in. */
+.svc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 24px 40px -24px rgb(34 48 42 / 0.5);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.svc-card:hover {
+  transform: translateY(-6px);
+}
+.svc-card:hover::after {
+  opacity: 1;
+}
+.svc-icon {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.svc-card:hover .svc-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes svc-reveal {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+  .svc-reveal {
+    animation: svc-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i) * 6%) entry calc(38% + var(--i) * 6%);
+  }
+}
+
+/* CRM: a new lead moves along the pipeline. */
+@keyframes svc-lead {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  5%,
+  18% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  32%,
+  50% {
+    opacity: 1;
+    transform: translateX(calc(100% + 8px));
+  }
+  64%,
+  86% {
+    opacity: 1;
+    transform: translateX(calc(200% + 16px));
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateX(calc(200% + 16px));
+  }
+}
+.svc-lead {
+  animation: svc-lead 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Website: a cursor taps "Message us", a confirmation appears. */
+@keyframes svc-cursor {
+  0% {
+    opacity: 0;
+    transform: translate(90px, -64px);
+  }
+  10% {
+    opacity: 1;
+  }
+  38%,
+  44% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  47% {
+    transform: translate(0, 0) scale(0.82);
+  }
+  52%,
+  88% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+.svc-cursor {
+  animation: svc-cursor 6s ease-in-out infinite;
+}
+@keyframes svc-press {
+  0%,
+  44%,
+  54%,
+  100% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(0.93);
+  }
+}
+.svc-press {
+  animation: svc-press 6s ease-in-out infinite;
+}
+@keyframes svc-toast {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  60%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.svc-toast {
+  animation: svc-toast 6s ease-in-out infinite;
+}
+
+/* Mobile app: the phone floats, a notification drops in. */
+@keyframes svc-float {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+.svc-float {
+  animation: svc-float 3.6s ease-in-out infinite alternate;
+}
+@keyframes svc-banner {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(-140%);
+  }
+  18%,
+  58% {
+    opacity: 1;
+    transform: none;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateY(-140%);
+  }
+}
+.svc-banner {
+  animation: svc-banner 6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+/* Custom software: dashboard bars rise and settle. */
+@keyframes svc-bar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.svc-bar {
+  transform-origin: bottom;
+  animation: svc-bar 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  animation-delay: calc(var(--s) * 0.18s);
+}
+
+/* Automation: each step lights up and ticks in turn. */
+@keyframes svc-lit {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  26% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+  }
+}
+@keyframes svc-check {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  14%,
+  76% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.svc-lit {
+  animation: svc-lit 6s ease-in-out infinite;
+  animation-delay: calc(var(--s) * 1.4s);
+}
+.svc-check {
+  animation: svc-check 6s ease-in-out infinite;
+  animation-delay: calc(var(--s) * 1.4s);
+}
+
+/* Chatbot: a short conversation plays, then restarts. */
+@keyframes svc-m1 {
+  0%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes svc-m2 {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  30%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes svc-m3 {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  50%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes svc-m4 {
+  0%,
+  66% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  70%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes svc-typing {
+  0%,
+  9%,
+  26%,
+  52%,
+  66%,
+  100% {
+    opacity: 0;
+  }
+  11%,
+  24%,
+  54%,
+  64% {
+    opacity: 1;
+  }
+}
+.svc-m1,
+.svc-m2,
+.svc-m3,
+.svc-m4 {
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-out;
+}
+.svc-m1 {
+  animation-name: svc-m1;
+}
+.svc-m2 {
+  animation-name: svc-m2;
+}
+.svc-m3 {
+  animation-name: svc-m3;
+}
+.svc-m4 {
+  animation-name: svc-m4;
+}
+.svc-typing {
+  display: inline-flex;
+  gap: 4px;
+  animation: svc-typing 12s linear infinite;
+}
+@keyframes svc-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-3px);
+  }
+}
+.svc-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-primary-foreground);
+  animation: svc-dot 1.2s ease-in-out infinite;
+}
+.svc-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.svc-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}

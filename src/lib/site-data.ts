@@ -88,16 +88,6 @@ export const businesses: Record<BusinessKey, Business> = {
 
 export const windowViews = ["Custom CRM", "Website", "Mobile app", "Automation"]
 
-export const serviceNames = [
-  "Custom CRM",
-  "Websites",
-  "Custom software",
-  "Mobile apps",
-  "Workflow automation",
-  "AI chatbots",
-  "Changes to your existing software",
-]
-
 /** `option` is the value written into the contact form's business select. */
 export const industries = [
   { name: "Real estate", note: "CRM for enquiries and site visits", tile: "bg-tile-mint", option: "Real estate" },
