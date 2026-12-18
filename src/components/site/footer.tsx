@@ -43,13 +43,12 @@ export function Footer() {
           >
             WhatsApp: {whatsappLabel}
           </a>
-          {/* Privacy and Terms pages do not exist yet. */}
-          <a href="#privacy" className={link}>
+          <Link href="/privacy" className={link}>
             Privacy
-          </a>
-          <a href="#terms" className={link}>
+          </Link>
+          <Link href="/terms" className={link}>
             Terms
-          </a>
+          </Link>
         </div>
       </Container>
     </footer>
