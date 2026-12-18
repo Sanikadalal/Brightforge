@@ -62,7 +62,7 @@ const services: Service[] = [
     tile: "bg-tile-mint",
     span: "wide",
     scene: (
-      <Sketch className="w-full p-4">
+      <Sketch className="w-full self-center p-4">
         <div className="grid grid-cols-3 gap-2.5 text-[13px]">
           {crmCols.map((c, ci) => (
             <div key={c} className="flex flex-col gap-2">
@@ -161,12 +161,12 @@ const services: Service[] = [
     tile: "bg-tile-mist",
     span: "wide",
     scene: (
-      <Sketch className="w-full p-4">
+      <Sketch className="flex w-full flex-col p-4">
         <div className="flex items-center justify-between gap-2 pb-3">
           <p className="text-[17px] font-[550]">Invoices this month</p>
           <span className="shrink-0 rounded-full bg-tint-1 px-2.5 py-0.5 text-[13px] text-ink-1">Sample data</span>
         </div>
-        <div className="flex h-[150px] items-end gap-2.5">
+        <div className="flex min-h-[150px] flex-1 items-end gap-2.5">
           {[0.45, 0.7, 0.55, 0.9, 0.65, 1].map((h, i) => (
             <span
               key={i}
@@ -227,7 +227,7 @@ const services: Service[] = [
     tile: "bg-tile-sand",
     span: "wide-desktop",
     scene: (
-      <Sketch className="flex w-full flex-col gap-2 p-4">
+      <Sketch className="flex w-full flex-col gap-2 self-center p-4">
         <Bubble className="svc-m1 max-w-[80%] text-[15px]">
           Are you open on Sunday?
         </Bubble>

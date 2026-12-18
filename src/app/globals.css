@@ -235,13 +235,14 @@
 @container svc (min-width: 560px) {
   .svc-card {
     flex-direction: row;
-    align-items: center;
+    align-items: stretch;
     gap: 32px;
     padding: 26px;
   }
   .svc-preview {
     order: 1;
     flex: 0 0 50%;
+    align-items: stretch;
   }
 }
 /* Shadow sits on a pseudo-element so hover only fades a layer in. */
