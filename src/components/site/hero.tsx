@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { defaultWhatsappLink } from "@/lib/site"
@@ -12,15 +13,26 @@ const bubbles = [
   { text: "Can we get an app for this?", side: "mr", pos: "right-0 top-[428px]" },
 ] as const
 
+const headline = "We build the software your business runs on."
+
 export function TopPanel() {
   return (
     <div className="p-[clamp(8px,1.1cqw,16px)]">
       <div className="panel-dark rounded-[clamp(20px,2.2cqw,32px)] pb-[300px]">
         <Header />
         <Container>
-          <div className="relative flex flex-col items-center gap-[30px] pt-[clamp(44px,8.2cqw,118px)] pb-[clamp(52px,6cqw,88px)] text-center @max-[700px]:items-start @max-[700px]:gap-6 @max-[700px]:text-left">
+          <div className="hero-stage relative flex flex-col items-center gap-[30px] pt-[clamp(44px,8.2cqw,118px)] pb-[clamp(52px,6cqw,88px)] text-center @max-[700px]:items-start @max-[700px]:gap-6 @max-[700px]:text-left">
             <h1 className="max-w-[11.8em] text-[clamp(43px,6.5cqw,94px)] leading-[1.02] font-[320] tracking-[-0.048em] text-balance">
-              We build the software your business runs on.
+              {headline.split(" ").map((word, i) => (
+                <Fragment key={i}>
+                  <span
+                    className="hero-word"
+                    style={{ "--w": i } as React.CSSProperties}
+                  >
+                    {word}
+                  </span>{" "}
+                </Fragment>
+              ))}
             </h1>
             <Lead className="max-w-[640px] text-muted-foreground">
               Brightforge is a software agency in Bengaluru. We build custom
@@ -56,7 +68,12 @@ export function TopPanel() {
               <span
                 key={b.text}
                 aria-hidden="true"
-                style={{ "--i": i } as React.CSSProperties}
+                style={
+                  {
+                    "--i": i,
+                    "--dir": b.side === "ml" ? 1 : -1,
+                  } as React.CSSProperties
+                }
                 className={cn(
                   "hero-msg absolute rounded-2xl bg-[#304a40] px-[17px] py-[11px] text-base leading-[1.3] whitespace-nowrap text-[#c9d7cd] @max-[1180px]:hidden",
                   b.side === "ml" ? "rounded-bl-[4px]" : "rounded-br-[4px]",

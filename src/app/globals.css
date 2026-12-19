@@ -172,6 +172,44 @@
     calc(0.5s + var(--i) * 0.35s), calc(1.5s + var(--i) * 0.35s);
 }
 
+/* Headline: words rise in one by one on load. The page's one orchestrated moment. */
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+.hero-word {
+  display: inline-block;
+  animation: hero-word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.1s + var(--w) * 0.07s);
+}
+
+/* The floating customer messages get pulled into the product window as you scroll:
+   messy chats become one organised system. Scroll-driven, so only where supported. */
+@supports (animation-timeline: view()) {
+  .hero-stage {
+    view-timeline: --hero block;
+  }
+  @keyframes hero-absorb {
+    to {
+      opacity: 0;
+      translate: calc(var(--dir) * 24cqw) 340px;
+      scale: 0.45;
+    }
+  }
+  .hero-msg {
+    animation:
+      arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+      drift 5s ease-in-out infinite alternate,
+      hero-absorb linear both;
+    animation-delay:
+      calc(0.5s + var(--i) * 0.35s), calc(1.5s + var(--i) * 0.35s), 0s;
+    animation-timeline: auto, auto, --hero;
+    animation-range: normal, normal, exit 5% exit 85%;
+  }
+}
+
 /* Lead case study card rises as it scrolls into view (progressive enhancement). */
 @supports (animation-timeline: view()) {
   @keyframes rise {
