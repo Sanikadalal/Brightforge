@@ -46,9 +46,9 @@ const th = "py-[13px] pr-2 text-right font-normal tabular-nums"
 const td = "border-b border-border py-[13px] pr-2 text-right tabular-nums"
 
 const step =
-  "grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5cqw,80px)] pb-[clamp(44px,5cqw,76px)] @max-[980px]:grid-cols-1"
-const stepTitle = "text-[clamp(29px,3cqw,43px)]"
-const stepStage = "rise rounded-[28px] p-[clamp(18px,3.4cqw,52px)]"
+  "grid grid-cols-[minmax(0,5fr)_minmax(0,8fr)] items-center gap-[clamp(28px,5cqw,80px)] pb-[clamp(30px,3.4cqw,52px)] @max-[980px]:grid-cols-1"
+const stepTitle = "text-[clamp(23px,2.34cqw,34px)]"
+const stepStage = "rise rounded-[20px] p-[clamp(18px,3.4cqw,52px)]"
 
 function Step({
   title,
@@ -78,15 +78,15 @@ export default function LoanDeskCaseStudy() {
   return (
     <main
       id="top"
-      className="@container overflow-x-clip text-[18px] leading-[1.55]"
+      className="@container overflow-x-clip text-[16px] leading-[1.55]"
     >
       <div className="p-[clamp(8px,1.1cqw,16px)]">
-        <div className="panel-dark rounded-[clamp(20px,2.2cqw,32px)] pb-[240px]">
+        <div className="panel-dark rounded-[clamp(16px,1.6cqw,24px)] pb-[240px]">
           <Header />
           <Container>
-            <div className="flex flex-col items-start gap-6 pt-[clamp(44px,8.2cqw,118px)] pb-[clamp(52px,6cqw,88px)]">
-              <Badge className="bg-[#efe3dc] text-[#6c4a3c]">In pilot</Badge>
-              <h1 className="text-[clamp(60px,10cqw,148px)] leading-[1.02] font-[320] tracking-[-0.048em]">
+            <div className="flex flex-col items-start gap-6 pt-[clamp(30px,5.58cqw,80px)] pb-[clamp(35px,4.08cqw,60px)]">
+              <Badge className="bg-[#efe6ff] text-[#5a36a8]">In pilot</Badge>
+              <h1 className="text-[clamp(47px,7.8cqw,115px)] leading-[1.02] font-[320] tracking-[-0.048em]">
                 LoanDesk
               </h1>
               <Lead className="max-w-[600px] text-muted-foreground">
@@ -100,7 +100,7 @@ export default function LoanDeskCaseStudy() {
       <Container>
         <div className="relative -mt-[256px]">
           {/* Placeholder until the real screenshot is added. */}
-          <div className="flex aspect-video w-full items-center justify-center rounded-3xl bg-tile-mint p-4 text-center text-base text-muted-foreground">
+          <div className="flex aspect-video w-full items-center justify-center rounded-[20px] bg-tile-mint p-4 text-center text-base text-muted-foreground">
             Main LoanDesk screenshot, 16:9
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function LoanDeskCaseStudy() {
       <Section>
         <Split>
           <H2>The problem</H2>
-          <Lead className="max-w-[30em] text-[clamp(23px,2.2cqw,31px)] leading-[1.36]">
+          <Lead className="max-w-[30em] text-[clamp(20px,1.94cqw,27px)] leading-[1.36]">
             25 people call loan customers all day. The manager needs to know who
             was called, what was said and who must be called again, without
             chasing anyone.
@@ -132,7 +132,7 @@ export default function LoanDeskCaseStudy() {
       </Section>
 
       <Section>
-        <H2 className="pb-[clamp(40px,5cqw,72px)]">How it works</H2>
+        <H2 className="pb-[clamp(27px,3.4cqw,49px)]">How it works</H2>
 
         <Step
           title="1. Bring in the leads"
@@ -261,16 +261,16 @@ export default function LoanDeskCaseStudy() {
         </p>
       </Section>
 
-      <Section className="pt-[clamp(72px,8cqw,120px)]">
+      <Section className="pt-[clamp(49px,5.44cqw,82px)]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-[18px]">
-          <div className="flex min-h-[280px] flex-col justify-between gap-[30px] rounded-[28px] bg-tile-sand p-[clamp(24px,3cqw,44px)]">
+          <div className="flex min-h-[280px] flex-col justify-between gap-[30px] rounded-[20px] bg-tile-sand p-[clamp(24px,3cqw,44px)]">
             <H3 as="h2">Current status</H3>
-            <p className="text-[clamp(26px,2.6cqw,38px)] leading-[1.18] tracking-[-0.03em]">
+            <p className="text-[clamp(23px,2.29cqw,33px)] leading-[1.18] tracking-[-0.03em]">
               In pilot with the loan team.
             </p>
           </div>
           {/* Fill in once the pilot has results. */}
-          <div className="flex min-h-[280px] flex-col justify-between gap-[30px] rounded-[28px] border-[1.5px] border-dashed border-input p-[clamp(24px,3cqw,44px)]">
+          <div className="flex min-h-[280px] flex-col justify-between gap-[30px] rounded-[20px] border-[1.5px] border-dashed border-input p-[clamp(24px,3cqw,44px)]">
             <H3 as="h2">Results</H3>
             <Lead className="text-muted-foreground">
               [RESULTS GO HERE AFTER THE PILOT]
@@ -279,9 +279,9 @@ export default function LoanDeskCaseStudy() {
         </div>
       </Section>
 
-      <div className="p-[clamp(8px,1.1cqw,16px)] pt-[clamp(84px,10cqw,148px)]">
-        <div className="panel-dark rounded-[clamp(20px,2.2cqw,32px)]">
-          <Container className="flex flex-col items-start gap-6 pt-[clamp(44px,8.2cqw,118px)]">
+      <div className="p-[clamp(8px,1.1cqw,16px)] pt-[clamp(57px,6.8cqw,101px)]">
+        <div className="panel-dark rounded-[clamp(16px,1.6cqw,24px)]">
+          <Container className="flex flex-col items-start gap-6 pt-[clamp(30px,5.58cqw,80px)]">
             <H2>Have a team that calls all day?</H2>
             <Lead className="text-muted-foreground">
               Tell us how they work today.

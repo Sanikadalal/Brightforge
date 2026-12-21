@@ -15,8 +15,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#263D34",
-          color: "#F3F7F2",
+          background: "#0b1224",
+          color: "#f1f4ff",
           padding: 72,
         }}
       >
@@ -24,7 +24,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 92, lineHeight: 1.04, letterSpacing: -3 }}>
           We build the software your business runs on.
         </div>
-        <div style={{ fontSize: 32, color: "#A9BBB0" }}>
+        <div style={{ fontSize: 32, color: "#9fabc9" }}>
           Custom CRMs, websites, apps and automation
         </div>
       </div>

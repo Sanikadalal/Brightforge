@@ -9,7 +9,7 @@ import { site, defaultWhatsappLink } from "@/lib/site"
 const links = [
   { href: "/#work", label: "Work" },
   { href: "/#services", label: "Services" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/#quote", label: "Get a quote" },
   { href: "/#contact", label: "Contact" },
 ]
 
@@ -17,7 +17,7 @@ export function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="mx-auto grid min-h-[92px] w-full max-w-[1296px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-[clamp(20px,3.4cqw,48px)] @max-[980px]:grid-cols-[auto_1fr] @max-[700px]:min-h-[76px]">
+    <header className="mx-auto grid min-h-[92px] w-full max-w-[1180px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-[clamp(20px,3.4cqw,48px)] @max-[980px]:grid-cols-[auto_1fr] @max-[700px]:min-h-[76px]">
       <nav
         aria-label="Main"
         className={cn(

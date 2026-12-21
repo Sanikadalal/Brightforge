@@ -18,11 +18,11 @@ const headline = "We build the software your business runs on."
 export function TopPanel() {
   return (
     <div className="p-[clamp(8px,1.1cqw,16px)]">
-      <div className="panel-dark rounded-[clamp(20px,2.2cqw,32px)] pb-[300px]">
+      <div className="panel-dark rounded-[clamp(16px,1.6cqw,24px)] pb-[300px]">
         <Header />
         <Container>
-          <div className="hero-stage relative flex flex-col items-center gap-[30px] pt-[clamp(44px,8.2cqw,118px)] pb-[clamp(52px,6cqw,88px)] text-center @max-[700px]:items-start @max-[700px]:gap-6 @max-[700px]:text-left">
-            <h1 className="max-w-[11.8em] text-[clamp(43px,6.5cqw,94px)] leading-[1.02] font-[320] tracking-[-0.048em] text-balance">
+          <div className="hero-stage relative flex flex-col items-center gap-[30px] pt-[clamp(30px,5.58cqw,80px)] pb-[clamp(35px,4.08cqw,60px)] text-center @max-[700px]:items-start @max-[700px]:gap-6 @max-[700px]:text-left">
+            <h1 className="max-w-[11.8em] text-[clamp(34px,5.07cqw,73px)] leading-[1.02] font-[320] tracking-[-0.048em] text-balance">
               {headline.split(" ").map((word, i) => (
                 <Fragment key={i}>
                   <span
@@ -36,7 +36,7 @@ export function TopPanel() {
             </h1>
             <Lead className="max-w-[640px] text-muted-foreground">
               Brightforge is a software agency in Bengaluru. We build custom
-              CRMs, websites, apps and automation for businesses in India, the
+              CRMs, websites, apps, automation and AI for businesses in India, the
               UAE and beyond. You get a fixed price in writing and a demo every
               week.
             </Lead>
@@ -75,7 +75,7 @@ export function TopPanel() {
                   } as React.CSSProperties
                 }
                 className={cn(
-                  "hero-msg absolute rounded-2xl bg-[#304a40] px-[17px] py-[11px] text-base leading-[1.3] whitespace-nowrap text-[#c9d7cd] @max-[1180px]:hidden",
+                  "hero-msg absolute rounded-2xl bg-[#1b2644] px-[17px] py-[11px] text-base leading-[1.3] whitespace-nowrap text-[#c7d2ee] @max-[1180px]:hidden",
                   b.side === "ml" ? "rounded-bl-[4px]" : "rounded-br-[4px]",
                   b.pos
                 )}

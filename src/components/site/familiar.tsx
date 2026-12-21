@@ -19,14 +19,14 @@ const pains = [
 export function Familiar() {
   return (
     <Section>
-      <H2 className="pb-[clamp(32px,3.6cqw,52px)]">Sound familiar?</H2>
+      <H2 className="pb-[clamp(26px,2.88cqw,42px)]">Sound familiar?</H2>
       <ul className="grid grid-cols-2 gap-x-[clamp(28px,5cqw,80px)] @max-[700px]:grid-cols-1">
         {pains.map(([problem, fix]) => (
           <li
             key={problem}
             className="flex flex-col gap-3 border-t border-line-strong pt-[30px] pb-10 @max-[700px]:pt-6 @max-[700px]:pb-7"
           >
-            <p className="text-[clamp(25px,2.5cqw,36px)] leading-[1.18] font-normal tracking-[-0.025em]">
+            <p className="text-[clamp(22px,2.2cqw,32px)] leading-[1.18] font-normal tracking-[-0.025em]">
               {problem}
             </p>
             <p className="text-muted-foreground">{fix}</p>

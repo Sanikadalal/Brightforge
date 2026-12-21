@@ -25,7 +25,7 @@ export function ClientReviews({ reviews }: { reviews: ClientReview[] }) {
           <li
             key={r.name}
             className={cn(
-              "flex min-h-[330px] flex-col justify-between gap-[34px] rounded-[26px] p-[30px]",
+              "flex min-h-[330px] flex-col justify-between gap-[34px] rounded-[20px] p-[30px]",
               tiles[i % tiles.length]
             )}
           >

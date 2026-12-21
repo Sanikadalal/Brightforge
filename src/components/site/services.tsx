@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react"
+import Link from "next/link"
 import {
   ArrowRight,
   Bell,
@@ -14,6 +15,8 @@ import {
 import { cn } from "@/lib/utils"
 import { whatsappLink } from "@/lib/site"
 import { Bubble, H2, Lead, Section, Sketch, linkClass } from "./primitives"
+import { servicePages } from "@/lib/services-data"
+import { ServiceVerbs } from "./service-verbs"
 
 // The previews below are small looping scenes. They only animate `transform`
 // and `opacity` (see the `svc-*` rules in globals.css), so they stay smooth.
@@ -41,7 +44,7 @@ function Cursor({ className }: { className?: string }) {
     >
       <path
         d="M3 2l13 7-5.5 1.6L8 16z"
-        fill="#22302a"
+        fill="#0a1020"
         stroke="#fff"
         strokeWidth="1.4"
         strokeLinejoin="round"
@@ -132,7 +135,7 @@ const services: Service[] = [
     tile: "bg-tile-moss",
     scene: (
       <div className="svc-float mx-auto w-[210px]">
-        <Sketch className="relative rounded-[26px] px-3.5 pt-4 pb-3.5">
+        <Sketch className="relative rounded-[20px] px-3.5 pt-4 pb-3.5">
           <p className="px-1 pb-2 text-[17px] font-[550]">Today</p>
           <div className="grid gap-1.5 text-[14px]">
             <div className="rounded-[12px] bg-tint-1 px-3 py-2.5">
@@ -252,7 +255,7 @@ const services: Service[] = [
 
 export function Services() {
   return (
-    <Section id="services" className="pt-[clamp(64px,7cqw,104px)]">
+    <Section id="services" className="pt-[clamp(44px,4.76cqw,71px)]">
       <div className="mx-auto flex max-w-[780px] flex-col items-center gap-4 text-center">
         <H2>
           Six ways we grow your business, from one team that owns the result.
@@ -262,11 +265,15 @@ export function Services() {
           and support it.
         </Lead>
       </div>
+      <ServiceVerbs
+        items={services.map(({ label, title }) => ({ label, title }))}
+      />
 
-      <ul className="svc-grid mt-[clamp(36px,4cqw,60px)]">
+      <ul className="svc-grid mt-[clamp(24px,2.72cqw,41px)]">
         {services.map((s, i) => (
           <li
             key={s.title}
+            id={`svc-${i}`}
             style={vars({ "--i": i % 3 })}
             className={cn(
               "svc-item svc-reveal",
@@ -276,7 +283,7 @@ export function Services() {
           >
             <article
               className={cn(
-                "svc-card group relative rounded-3xl border border-border",
+                "svc-card group relative rounded-[20px] border border-border",
                 s.tile
               )}
             >
@@ -309,27 +316,23 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={whatsappLink(
-                    `Hi Brightforge, I want to ask about: ${s.title}`
-                  )}
-                  target="_blank"
-                  rel="noopener"
+                <Link
+                  href={`/services/${servicePages[i].slug}`}
                   className={cn(linkClass, "mt-auto w-fit gap-1.5 no-underline")}
                 >
-                  Ask about this
+                  See what you get
                   <ArrowRight
                     aria-hidden="true"
                     className="size-4 transition-transform duration-300 group-hover:translate-x-1"
                   />
-                </a>
+                </Link>
               </div>
             </article>
           </li>
         ))}
       </ul>
 
-      <p className="mt-[clamp(24px,2.6cqw,36px)] text-center text-muted-foreground">
+      <p className="mt-[clamp(19px,2.08cqw,29px)] text-center text-muted-foreground">
         Already have software?{" "}
         <a
           href={whatsappLink(

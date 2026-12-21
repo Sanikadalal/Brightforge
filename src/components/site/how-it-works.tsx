@@ -20,7 +20,7 @@ export function HowItWorks() {
   return (
     <Section>
       <H2>How it works</H2>
-      <ol className="mt-[clamp(32px,3.6cqw,56px)] grid grid-cols-4 @max-[700px]:grid-cols-1">
+      <ol className="mt-[clamp(26px,2.88cqw,45px)] grid grid-cols-4 @max-[700px]:grid-cols-1">
         {steps.map(([title, body]) => (
           <li
             key={title}

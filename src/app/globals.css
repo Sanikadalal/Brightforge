@@ -3,7 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @theme inline {
-  --font-sans: var(--font-hanken), "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-sans);
 
   --color-background: var(--background);
@@ -27,25 +28,25 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Status pills: soft background + matching ink. */
-  --color-tint-0: #e1e9e2;
-  --color-ink-0: #345244;
-  --color-tint-1: #d3e3d8;
-  --color-ink-1: #28493a;
-  --color-tint-2: #efe3dc;
-  --color-ink-2: #6c4a3c;
+  /* Status pills: refined high-contrast pairs. */
+  --color-tint-0: #e9edff;
+  --color-ink-0: #1e3a9a;
+  --color-tint-1: #ddf3ea;
+  --color-ink-1: #0e6045;
+  --color-tint-2: #f1eaff;
+  --color-ink-2: #5430a8;
 
-  /* Pastel tiles used for services, work, industries and pricing. */
-  --color-tile-mint: #dce6de;
-  --color-tile-sand: #e9e2da;
-  --color-tile-mist: #dde3e6;
-  --color-tile-moss: #e3e6d8;
-  --color-tile-sage: #e2e9e3;
+  /* Subtle editorial tiles for secondary pages. */
+  --color-tile-mint: #ebebeb;
+  --color-tile-sand: #f0f0f0;
+  --color-tile-mist: #e8e8e8;
+  --color-tile-moss: #ededed;
+  --color-tile-sage: #ececec;
 
-  --color-panel: #263d34;
-  --color-bubble: #e6ede7;
-  --color-faint: #75857b;
-  --color-faint-2: #5f6f66;
+  --color-panel: #111111;
+  --color-bubble: #ececec;
+  --color-faint: #737373;
+  --color-faint-2: #525252;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -69,47 +70,47 @@
   }
 }
 
-/* Brightforge light scheme. `.theme-light` restores it inside a dark panel. */
+/* Butter-inspired monochrome light scheme. */
 :root,
 .theme-light {
-  --background: #eff2ee;
-  --foreground: #22302a;
-  --card: #fbfcfa;
-  --card-foreground: #22302a;
-  --popover: #fbfcfa;
-  --popover-foreground: #22302a;
-  --primary: #2f4a3e;
-  --primary-hover: #3e5f51;
-  --primary-foreground: #f3f7f2;
-  --secondary: #e4ebe4;
-  --secondary-foreground: #22302a;
-  --muted: #f1f5f0;
-  --muted-foreground: #52615a;
-  --accent: #e4ebe4;
-  --accent-foreground: #22302a;
+  --background: #f7f7f7;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-hover: #2a2a2a;
+  --primary-foreground: #ffffff;
+  --secondary: #ededed;
+  --secondary-foreground: #141414;
+  --muted: #efefef;
+  --muted-foreground: #666666;
+  --accent: #e9e9e9;
+  --accent-foreground: #141414;
   --destructive: #b3261e;
-  --border: #dfe6df;
-  --line-strong: #bcc9bf;
-  --input: #84968b;
-  --ring: #2f4a3e;
+  --border: #e4e4e4;
+  --line-strong: #cfcfcf;
+  --input: #b8b8b8;
+  --ring: #141414;
   --radius: 0.75rem;
 }
 
-/* The deep green panel: same tokens, flipped, so components need no dark variants. */
+/* Dark studio panel used for the timeline editor and contact/footer block. */
 .panel-dark {
-  --foreground: #eef3ee;
-  --card: #304a40;
-  --card-foreground: #eef3ee;
-  --primary: #dce8dd;
-  --primary-hover: #ffffff;
-  --primary-foreground: #22382f;
-  --secondary: #36524780;
-  --muted: #36524780;
-  --muted-foreground: #b9c9bf;
-  --border: #3e594d;
-  --line-strong: #5f786c;
-  --ring: #dce8dd;
-  background-color: var(--color-panel);
+  --foreground: #f5f5f5;
+  --card: #1a1a1a;
+  --card-foreground: #f5f5f5;
+  --primary: #ffffff;
+  --primary-hover: #e5e5e5;
+  --primary-foreground: #111111;
+  --secondary: #222222;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --border: #2a2a2a;
+  --line-strong: #3d3d3d;
+  --ring: #d4d4d4;
+  background: #111111;
   color: var(--foreground);
 }
 
@@ -130,11 +131,6 @@
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -145,489 +141,249 @@
   }
 }
 
-/* Hero speech bubbles: arrive one by one, then drift. */
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
+/* Floating hero artifact subtle pendulum sway. */
+@keyframes artifact-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) translateY(0px);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes drift {
-  from {
-    transform: translateY(-5px);
-  }
-  to {
-    transform: translateY(6px);
+  50% {
+    transform: rotate(1.6deg) translateY(4px);
   }
 }
-.hero-msg {
-  animation:
-    arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both,
-    drift 5s ease-in-out infinite alternate;
-  animation-delay:
-    calc(0.5s + var(--i) * 0.35s), calc(1.5s + var(--i) * 0.35s);
+.hero-artifact-sway {
+  transform-origin: top center;
+  animation: artifact-sway 6.5s ease-in-out infinite;
 }
 
-/* Headline: words rise in one by one on load. The page's one orchestrated moment. */
+/* Gentle levitation for 3D floating hero software cards. */
+@keyframes hero-float-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes hero-float-b {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 10px;
+  }
+}
+.hero-3d-float-a {
+  animation: hero-float-a 6s ease-in-out infinite;
+}
+.hero-3d-float-b {
+  animation: hero-float-b 7s ease-in-out infinite;
+}
+
+/* Hero word rise on initial load. */
 @keyframes hero-word {
   from {
     opacity: 0;
-    translate: 0 0.5em;
+    translate: 0 0.35em;
   }
 }
 .hero-word {
   display: inline-block;
-  animation: hero-word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(0.1s + var(--w) * 0.07s);
+  animation: hero-word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.06s + var(--w, 0) * 0.05s);
 }
-
-/* The floating customer messages get pulled into the product window as you scroll:
-   messy chats become one organised system. Scroll-driven, so only where supported. */
-@supports (animation-timeline: view()) {
-  .hero-stage {
-    view-timeline: --hero block;
-  }
-  @keyframes hero-absorb {
-    to {
-      opacity: 0;
-      translate: calc(var(--dir) * 24cqw) 340px;
-      scale: 0.45;
-    }
-  }
-  .hero-msg {
-    animation:
-      arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both,
-      drift 5s ease-in-out infinite alternate,
-      hero-absorb linear both;
-    animation-delay:
-      calc(0.5s + var(--i) * 0.35s), calc(1.5s + var(--i) * 0.35s), 0s;
-    animation-timeline: auto, auto, --hero;
-    animation-range: normal, normal, exit 5% exit 85%;
-  }
-}
-
-/* Lead case study card rises as it scrolls into view (progressive enhancement). */
-@supports (animation-timeline: view()) {
-  @keyframes rise {
-    from {
-      transform: translateY(56px) scale(0.97);
-    }
-  }
-  .rise {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 38%;
-  }
-}
-
-/* Services: bento grid. Each card is its own container so wide cards go side by side. */
-.svc-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6cqw, 24px);
-}
-.svc-item {
-  container: svc / inline-size;
-}
-.svc-wide,
-.svc-wide-desktop {
-  grid-column: span 2;
-}
-@container (max-width: 1080px) {
-  .svc-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svc-wide-desktop {
-    grid-column: auto;
-  }
-}
-@container (max-width: 680px) {
-  .svc-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svc-wide {
-    grid-column: auto;
-  }
-}
-.svc-card {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  gap: 24px;
-  padding: 22px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.svc-text {
-  flex: 1;
-}
-.svc-preview {
-  display: flex;
-  min-height: 190px;
+.hero-chip {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-@container svc (min-width: 560px) {
-  .svc-card {
-    flex-direction: row;
-    align-items: stretch;
-    gap: 32px;
-    padding: 26px;
-  }
-  .svc-preview {
-    order: 1;
-    flex: 0 0 50%;
-    align-items: stretch;
-  }
-}
-/* Shadow sits on a pseudo-element so hover only fades a layer in. */
-.svc-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  box-shadow: 0 24px 40px -24px rgb(34 48 42 / 0.5);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-.svc-card:hover {
-  transform: translateY(-6px);
-}
-.svc-card:hover::after {
-  opacity: 1;
-}
-.svc-icon {
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.svc-card:hover .svc-icon {
-  transform: rotate(-8deg) scale(1.1);
+  animation: hero-word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.06s + var(--w, 0) * 0.05s);
 }
 
-@supports (animation-timeline: view()) {
-  @keyframes svc-reveal {
-    from {
-      opacity: 0;
-      translate: 0 40px;
-    }
+/* Smooth horizontal marquee for credibility strip. */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
   }
-  .svc-reveal {
-    animation: svc-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry calc(var(--i) * 6%) entry calc(38% + var(--i) * 6%);
+  to {
+    transform: translateX(-50%);
   }
 }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
 
-/* CRM: a new lead moves along the pipeline. */
-@keyframes svc-lead {
+/* Timeline playhead subtle live sweep. */
+@keyframes timeline-playhead {
+  0% {
+    left: 16%;
+  }
+  100% {
+    left: 88%;
+  }
+}
+.timeline-playhead {
+  animation: timeline-playhead 11s linear infinite alternate;
+}
+
+/* Monumental sculpted chrome footer wordmark. */
+.butter-wordmark {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e4e4e7 38%,
+    #71717a 78%,
+    #27272a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Keep scroll-triggered subtle lift for cards that use it. */
+.butter-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.25s ease;
+}
+.butter-card-hover:hover {
+  transform: translateY(-3px);
+}
+
+/* 2D SVG dashed connector pulse animation. */
+@keyframes svg-flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.svg-flow {
+  animation: svg-flow-dash 1.1s linear infinite;
+}
+
+/* Soft horizontal signal sweep inside the hero automation pill. */
+@keyframes hero-flow-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(520%);
+  }
+}
+.hero-flow-sheen {
+  animation: hero-flow-sheen 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Kinetic Product Showcase micro-animations (pure GPU transform/opacity). */
+@keyframes showcase-lead-move {
+  0%,
+  18% {
+    transform: translateX(0%);
+  }
+  42%,
+  58% {
+    transform: translateX(96%);
+  }
+  82%,
+  100% {
+    transform: translateX(192%);
+  }
+}
+.showcase-lead-move {
+  animation: showcase-lead-move 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes showcase-bar-rise {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.showcase-bar {
+  transform-origin: bottom;
+  animation: showcase-bar-rise 2.2s ease-in-out infinite;
+}
+
+@keyframes showcase-cursor-tap {
   0% {
     opacity: 0;
-    transform: translateX(0);
+    transform: translate(56px, 34px);
   }
-  5%,
-  18% {
+  20%,
+  42% {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate(0, 0) scale(1);
   }
-  32%,
-  50% {
-    opacity: 1;
-    transform: translateX(calc(100% + 8px));
+  48% {
+    transform: translate(0, 0) scale(0.84);
   }
-  64%,
+  54%,
   86% {
     opacity: 1;
-    transform: translateX(calc(200% + 16px));
-  }
-  97%,
-  100% {
-    opacity: 0;
-    transform: translateX(calc(200% + 16px));
-  }
-}
-.svc-lead {
-  animation: svc-lead 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-/* Website: a cursor taps "Message us", a confirmation appears. */
-@keyframes svc-cursor {
-  0% {
-    opacity: 0;
-    transform: translate(90px, -64px);
-  }
-  10% {
-    opacity: 1;
-  }
-  38%,
-  44% {
-    opacity: 1;
     transform: translate(0, 0) scale(1);
   }
-  47% {
-    transform: translate(0, 0) scale(0.82);
-  }
-  52%,
-  88% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-  96%,
   100% {
     opacity: 0;
     transform: translate(0, 0);
   }
 }
-.svc-cursor {
-  animation: svc-cursor 6s ease-in-out infinite;
+.showcase-cursor {
+  animation: showcase-cursor-tap 4.5s ease-in-out infinite;
 }
-@keyframes svc-press {
+
+@keyframes showcase-cta-press {
   0%,
   44%,
-  54%,
+  56%,
   100% {
     transform: scale(1);
   }
-  48% {
-    transform: scale(0.93);
+  49% {
+    transform: scale(0.95);
   }
 }
-.svc-press {
-  animation: svc-press 6s ease-in-out infinite;
+.showcase-cta-press {
+  animation: showcase-cta-press 4.5s ease-in-out infinite;
 }
-@keyframes svc-toast {
+
+@keyframes showcase-toast-pop {
   0%,
-  52% {
+  50% {
     opacity: 0;
     transform: translateY(8px);
   }
   60%,
   88% {
     opacity: 1;
-    transform: none;
-  }
-  96%,
-  100% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-.svc-toast {
-  animation: svc-toast 6s ease-in-out infinite;
-}
-
-/* Mobile app: the phone floats, a notification drops in. */
-@keyframes svc-float {
-  from {
-    transform: translateY(-3px);
-  }
-  to {
-    transform: translateY(4px);
-  }
-}
-.svc-float {
-  animation: svc-float 3.6s ease-in-out infinite alternate;
-}
-@keyframes svc-banner {
-  0%,
-  8% {
-    opacity: 0;
-    transform: translateY(-140%);
-  }
-  18%,
-  58% {
-    opacity: 1;
-    transform: none;
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: translateY(-140%);
-  }
-}
-.svc-banner {
-  animation: svc-banner 6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
-}
-
-/* Custom software: dashboard bars rise and settle. */
-@keyframes svc-bar {
-  from {
-    transform: scaleY(0.35);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-.svc-bar {
-  transform-origin: bottom;
-  animation: svc-bar 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
-  animation-delay: calc(var(--s) * 0.18s);
-}
-
-/* Automation: each step lights up and ticks in turn. */
-@keyframes svc-lit {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  8%,
-  26% {
-    opacity: 1;
-  }
-  40% {
-    opacity: 0;
-  }
-}
-@keyframes svc-check {
-  0%,
-  6% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  14%,
-  76% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-}
-.svc-lit {
-  animation: svc-lit 6s ease-in-out infinite;
-  animation-delay: calc(var(--s) * 1.4s);
-}
-.svc-check {
-  animation: svc-check 6s ease-in-out infinite;
-  animation-delay: calc(var(--s) * 1.4s);
-}
-
-/* Chatbot: a short conversation plays, then restarts. */
-@keyframes svc-m1 {
-  0%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes svc-m2 {
-  0%,
-  26% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  30%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes svc-m3 {
-  0%,
-  46% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  50%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes svc-m4 {
-  0%,
-  66% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  70%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes svc-typing {
-  0%,
-  9%,
-  26%,
-  52%,
-  66%,
-  100% {
-    opacity: 0;
-  }
-  11%,
-  24%,
-  54%,
-  64% {
-    opacity: 1;
-  }
-}
-.svc-m1,
-.svc-m2,
-.svc-m3,
-.svc-m4 {
-  animation-duration: 12s;
-  animation-iteration-count: infinite;
-  animation-timing-function: ease-out;
-}
-.svc-m1 {
-  animation-name: svc-m1;
-}
-.svc-m2 {
-  animation-name: svc-m2;
-}
-.svc-m3 {
-  animation-name: svc-m3;
-}
-.svc-m4 {
-  animation-name: svc-m4;
-}
-.svc-typing {
-  display: inline-flex;
-  gap: 4px;
-  animation: svc-typing 12s linear infinite;
-}
-@keyframes svc-dot {
-  0%,
-  80%,
-  100% {
     transform: translateY(0);
   }
-  40% {
-    transform: translateY(-3px);
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
-.svc-typing i {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--color-primary-foreground);
-  animation: svc-dot 1.2s ease-in-out infinite;
+.showcase-toast {
+  animation: showcase-toast-pop 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-.svc-typing i:nth-child(2) {
-  animation-delay: 0.15s;
+
+@keyframes showcase-phone-float {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
 }
-.svc-typing i:nth-child(3) {
-  animation-delay: 0.3s;
+.showcase-phone-float {
+  animation: showcase-phone-float 3.6s ease-in-out infinite;
 }

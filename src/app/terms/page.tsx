@@ -54,8 +54,8 @@ export default function Terms() {
           heading: "Prices and quotes",
           body: (
             <p>
-              “Starting from” prices are a guide only. The final price depends
-              on features, users and integrations. You get the price in writing
+              Every project is quoted on its own. The final price depends on
+              features, users and integrations. You get the price in writing
               before work starts, and it does not change unless you ask for
               something outside the agreed scope.
             </p>

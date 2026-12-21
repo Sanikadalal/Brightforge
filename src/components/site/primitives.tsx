@@ -12,7 +12,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-[1296px] px-[clamp(20px,3.4cqw,48px)]",
+        "mx-auto w-full max-w-[1180px] px-[clamp(20px,3.4cqw,48px)]",
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export function Section({
   return (
     <section
       className={cn(
-        "mx-auto w-full max-w-[1296px] px-[clamp(20px,3.4cqw,48px)] pt-[clamp(84px,10cqw,148px)]",
+        "mx-auto w-full max-w-[1180px] px-[clamp(20px,3.4cqw,48px)] pt-[clamp(57px,6.8cqw,101px)]",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ export function H2({ as: Tag = "h2", className, ...props }: HeadingProps) {
   return (
     <Tag
       className={cn(
-        "text-[clamp(36px,4.5cqw,64px)] leading-[1.06] font-[350] tracking-[-0.035em] text-balance",
+        "text-[clamp(28px,3.51cqw,50px)] leading-[1.06] font-[350] tracking-[-0.035em] text-balance",
         className
       )}
       {...props}
@@ -56,7 +56,7 @@ export function H3({ as: Tag = "h3", className, ...props }: HeadingProps) {
   return (
     <Tag
       className={cn(
-        "text-[clamp(23px,1.9cqw,27px)] leading-[1.2] font-[550] tracking-[-0.012em]",
+        "text-[clamp(20px,1.67cqw,24px)] leading-[1.2] font-[550] tracking-[-0.012em]",
         className
       )}
       {...props}
@@ -68,7 +68,7 @@ export function H3({ as: Tag = "h3", className, ...props }: HeadingProps) {
 export function Lead({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn("text-[clamp(20px,1.6cqw,23px)] leading-[1.5]", className)}
+      className={cn("text-[clamp(18px,1.47cqw,21px)] leading-[1.5]", className)}
       {...props}
     />
   )

@@ -32,10 +32,10 @@ export function Demo() {
   const last = step === demoSteps.length - 1
 
   return (
-    <div className="p-[clamp(8px,1.1cqw,16px)] pt-[clamp(84px,10cqw,148px)]">
+    <div className="p-[clamp(8px,1.1cqw,16px)] pt-[clamp(57px,6.8cqw,101px)]">
       <section
         id="demo"
-        className="panel-dark rounded-[clamp(20px,2.2cqw,32px)] pt-[clamp(56px,6.6cqw,100px)] pb-[clamp(20px,3.4cqw,48px)]"
+        className="panel-dark rounded-[clamp(16px,1.6cqw,24px)] pt-[clamp(38px,4.49cqw,68px)] pb-[clamp(16px,2.72cqw,38px)]"
       >
         <Container>
           <H2 className="max-w-[15em]">
@@ -46,7 +46,7 @@ export function Demo() {
             property business.
           </Lead>
 
-          <div className="mt-[clamp(32px,3.6cqw,52px)] grid grid-cols-5 gap-2 @max-[700px]:gap-[5px]">
+          <div className="mt-[clamp(26px,2.88cqw,42px)] grid grid-cols-5 gap-2 @max-[700px]:gap-[5px]">
             {demoSteps.map((label, i) => (
               <button
                 key={label}

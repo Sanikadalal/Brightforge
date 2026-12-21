@@ -31,7 +31,7 @@ export function ProductWindow() {
   const current = business.rows[selected]
 
   return (
-    <div className="overflow-hidden rounded-[18px] border border-border bg-card text-foreground shadow-[0_34px_80px_-44px_rgba(24,44,36,0.55)]">
+    <div className="overflow-hidden rounded-[18px] border border-border bg-card text-foreground shadow-[0_34px_80px_-44px_rgba(20,30,70,0.35)]">
       <div
         role="group"
         aria-label="What we can build"
@@ -188,7 +188,7 @@ function WebsiteView() {
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-3.5 px-3.5 pb-3.5">
           <div className="flex min-h-[340px] flex-col justify-between gap-10 rounded-xl bg-tile-sand px-[26px] py-[30px]">
-            <p className="text-[clamp(30px,3cqw,42px)] leading-[1.08] font-[350] tracking-[-0.04em]">
+            <p className="text-[clamp(23px,2.34cqw,33px)] leading-[1.08] font-[350] tracking-[-0.04em]">
               Homes planned around the people in them.
             </p>
             <p className="text-[17px] text-muted-foreground">
@@ -197,13 +197,13 @@ function WebsiteView() {
             </p>
           </div>
           <div className="grid min-h-[260px] grid-cols-2 grid-rows-[1.5fr_1fr] gap-3.5">
-            <div className="col-span-2 flex items-end rounded-xl bg-[#c7d6cb] p-4">
+            <div className="col-span-2 flex items-end rounded-xl bg-[#cfdcff] p-4">
               Living room, Indiranagar
             </div>
             <div className="flex items-end rounded-xl bg-tile-mist p-4">
               Kitchen
             </div>
-            <div className="flex items-end rounded-xl bg-[#dccfc2] p-4">
+            <div className="flex items-end rounded-xl bg-[#e3d9ff] p-4">
               Study
             </div>
           </div>

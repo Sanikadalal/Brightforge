@@ -110,14 +110,6 @@ export const demoSteps = [
   "Owner sees it on a dashboard",
 ]
 
-export const regions = {
-  IN: { label: "India", website: "₹45,000", crm: "₹1,50,000" },
-  AE: { label: "UAE", website: "AED 4,500", crm: "AED 11,000" },
-  US: { label: "International", website: "$1,200", crm: "$3,000" },
-} as const
-
-export type RegionKey = keyof typeof regions
-
 export const needs = [
   "CRM",
   "Website",

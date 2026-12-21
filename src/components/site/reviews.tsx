@@ -50,7 +50,7 @@ export function Reviews({ hasReviews = false }: { hasReviews?: boolean }) {
         <H2>{hasReviews ? "Write a review" : "Client reviews"}</H2>
         <div>
           {!hasReviews && (
-            <p className="pb-[26px] text-[clamp(23px,2.2cqw,31px)] leading-[1.3]">
+            <p className="pb-[26px] text-[clamp(20px,1.94cqw,27px)] leading-[1.3]">
               We&apos;re collecting reviews from our first clients
             </p>
           )}
@@ -136,7 +136,7 @@ export function Reviews({ hasReviews = false }: { hasReviews?: boolean }) {
                   <input
                     type="checkbox"
                     name="publish"
-                    className="m-0 size-5 flex-none accent-[#2f4a3e]"
+                    className="m-0 size-5 flex-none accent-[#2f5bff]"
                   />
                   <span className="pt-0.5">
                     You can publish this review on your website.

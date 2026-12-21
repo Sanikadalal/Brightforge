@@ -1,10 +1,17 @@
 import type { Metadata } from "next"
-import { Hanken_Grotesk } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { site } from "@/lib/site"
 
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  display: "swap",
+})
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 })
@@ -26,8 +33,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hanken.variable} antialiased`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} antialiased`}
+    >
+      <body className="bg-[#f7f7f7] text-[#141414] selection:bg-[#141414] selection:text-white">
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   )
 }

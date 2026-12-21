@@ -12,20 +12,20 @@ import {
 } from "./primitives"
 
 const tile =
-  "flex min-w-0 flex-col gap-7 rounded-[28px] p-[clamp(22px,2.5cqw,36px)]"
+  "flex min-w-0 flex-col gap-7 rounded-[20px] p-[clamp(22px,2.5cqw,36px)]"
 
 export function Work() {
   return (
     <Section id="work">
-      <H2 className="pb-[clamp(32px,3.6cqw,52px)]">Our work</H2>
+      <H2 className="pb-[clamp(26px,2.88cqw,42px)]">Our work</H2>
 
-      <article className="rise grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-[clamp(28px,5cqw,76px)] rounded-[28px] bg-tile-mint p-[clamp(22px,4.4cqw,68px)] @max-[980px]:grid-cols-1">
+      <article className="rise grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-[clamp(28px,5cqw,76px)] rounded-[20px] bg-tile-mint p-[clamp(22px,4.4cqw,68px)] @max-[980px]:grid-cols-1">
         <div className="flex flex-col items-start gap-[18px]">
           <Badge variant="tone2">In pilot</Badge>
-          <h3 className="text-[clamp(38px,4.6cqw,66px)] leading-none font-[350] tracking-[-0.045em]">
+          <h3 className="text-[clamp(30px,3.59cqw,51px)] leading-none font-[350] tracking-[-0.045em]">
             LoanDesk
           </h3>
-          <Lead className="text-[#465a50]">
+          <Lead className="text-[#4b5670]">
             A calling app and CRM for a loan team with 25 callers.
           </Lead>
           <Link href="/work/loandesk" className={linkClass}>

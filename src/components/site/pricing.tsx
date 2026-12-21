@@ -1,71 +1,70 @@
-"use client"
-
-import { useState } from "react"
+import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { regions, type RegionKey } from "@/lib/site-data"
-import { H2, H3, Section } from "./primitives"
+import { whatsappLink } from "@/lib/site"
+import { H2, H3, Lead, Section } from "./primitives"
 
 const card =
-  "flex min-h-[310px] flex-col rounded-[26px] p-[clamp(24px,2.4cqw,34px)] @max-[980px]:min-h-[230px]"
-const amount =
-  "text-[clamp(42px,4.5cqw,66px)] leading-[1.05] font-[350] tracking-[-0.05em] whitespace-nowrap"
+  "group flex min-h-[310px] flex-col rounded-[20px] p-[clamp(24px,2.4cqw,34px)] @max-[980px]:min-h-[230px]"
 
+const quotes = [
+  {
+    title: "Website",
+    copy: "Tell us what your business does and who you want to reach. We suggest a site that fits.",
+    tile: "bg-tile-sage",
+  },
+  {
+    title: "Custom CRM",
+    copy: "Tell us how your team works today. We build around the steps you already follow.",
+    tile: "panel-dark",
+  },
+  {
+    title: "Apps, automation or changes to existing software",
+    copy: "Show us what you have or what is missing. We quote after a quick look.",
+    tile: "bg-tile-sand",
+  },
+]
+
+// Prices are deliberately not listed: a number on the page turns away
+// businesses with a smaller budget before we have talked to them.
 export function Pricing() {
-  const [region, setRegion] = useState<RegionKey>("IN")
-  const price = regions[region]
-
   return (
-    <Section id="pricing">
-      <div className="flex flex-wrap items-center justify-between gap-[22px]">
-        <H2>Starting prices</H2>
-        <div
-          role="group"
-          aria-label="Show prices for"
-          className="inline-flex gap-1 rounded-full bg-[#dfe7e0] p-[5px]"
-        >
-          {(Object.keys(regions) as RegionKey[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={key === region}
-              onClick={() => setRegion(key)}
-              className={cn(
-                "min-h-[46px] rounded-full px-5 text-[17px] transition-colors duration-[250ms] @max-[700px]:px-[15px] @max-[700px]:text-base",
-                key === region && "bg-card font-[550]"
-              )}
-            >
-              {regions[key].label}
-            </button>
-          ))}
-        </div>
+    <Section id="quote">
+      <div className="flex max-w-[820px] flex-col gap-4">
+        <H2>Tell us your budget. We&apos;ll build to it.</H2>
+        <Lead className="text-muted-foreground">
+          Every business is different, so every project gets its own quote. We
+          start small if you want to, and add more later.
+        </Lead>
       </div>
 
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] gap-4 @max-[980px]:grid-cols-1">
-        <div className={cn(card, "bg-tile-sage")}>
-          <H3>Website</H3>
-          <div className="mt-auto">
-            <p className="text-muted-foreground">Starting from</p>
-            <p className={amount}>{price.website}</p>
-          </div>
-        </div>
-        <div className={cn(card, "panel-dark")}>
-          <H3>Custom CRM</H3>
-          <div className="mt-auto">
-            <p className="text-muted-foreground">Starting from</p>
-            <p className={amount}>{price.crm}</p>
-          </div>
-        </div>
-        <div className={cn(card, "bg-tile-sand")}>
-          <H3>Apps, automation or changes to existing software</H3>
-          <p className="mt-auto text-[clamp(25px,2.3cqw,32px)] leading-[1.15] tracking-[-0.03em]">
-            Quote after a quick look
-          </p>
-        </div>
-      </div>
+      <ul className="mt-10 grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] gap-4 @max-[980px]:grid-cols-1">
+        {quotes.map((q) => (
+          <li key={q.title} className="contents">
+            <div className={cn(card, q.tile)}>
+              <H3>{q.title}</H3>
+              <p className="mt-3 max-w-[26em] text-muted-foreground">
+                {q.copy}
+              </p>
+              <a
+                href={whatsappLink(`Hi Brightforge, I want a quote for: ${q.title}`)}
+                target="_blank"
+                rel="noopener"
+                className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-6 text-[clamp(19px,1.76cqw,25px)] tracking-[-0.025em]"
+              >
+                Get a quote
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
 
       <p className="pt-6 text-muted-foreground">
-        Final price depends on features, users and integrations. You get it in
-        writing before work starts.
+        The final price depends on features, users and integrations. You get it
+        in writing before work starts.
       </p>
     </Section>
   )
